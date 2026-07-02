@@ -62,3 +62,7 @@ assets/           PBR texture sets
 ## Tech
 
 Vanilla JavaScript ES modules · Three.js · WebXR · WebGL — no build step.
+
+## Credits
+
+Inspired by [this tweet from @mattshumer_](https://x.com/mattshumer_/status/2072511611705692298).
