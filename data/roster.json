@@ -1,0 +1,27 @@
+{
+  "team": "Pioneer Foxes",
+  "note": "Numbers are chosen so every batting average is a clean fraction a 3rd-5th grader can simplify and convert to a percent. The whiteboard, lineup card, and director grading all read THIS file.",
+  "players": [
+    { "id": "rosa",   "name": "Rosa Vega",      "position": "CF", "hits": 2, "atBats": 5  },
+    { "id": "milo",   "name": "Milo Park",      "position": "SS", "hits": 1, "atBats": 2  },
+    { "id": "june",   "name": "June Okafor",    "position": "1B", "hits": 3, "atBats": 10 },
+    { "id": "theo",   "name": "Theo Ramirez",   "position": "3B", "hits": 1, "atBats": 4  },
+    { "id": "lena",   "name": "Lena Brooks",    "position": "LF", "hits": 3, "atBats": 5  },
+    { "id": "kai",    "name": "Kai Watanabe",   "position": "RF", "hits": 1, "atBats": 5  },
+    { "id": "omar",   "name": "Omar Haddad",    "position": "2B", "hits": 2, "atBats": 4  },
+    { "id": "billie", "name": "Billie Stone",   "position": "C",  "hits": 2, "atBats": 10 },
+    { "id": "gus",    "name": "Gus Lindqvist",  "position": "UT", "hits": 1, "atBats": 10 }
+  ],
+  "dhCandidates": [
+    { "id": "ada",  "name": "Ada Calderón", "hits": 3, "atBats": 10, "percent": 30 },
+    { "id": "rio",  "name": "Rio Tanaka",   "hits": 2, "atBats": 5,  "percent": 40 },
+    { "id": "finn", "name": "Finn McCabe",  "hits": 1, "atBats": 4,  "percent": 25 }
+  ],
+  "dhAnswer": "rio",
+  "pitchers": [
+    { "id": "sage",  "name": "Sage Holloway", "runsAllowed": 6, "inningsPitched": 3, "runsPerInning": 2.0 },
+    { "id": "duke",  "name": "Duke Ellison",  "runsAllowed": 4, "inningsPitched": 4, "runsPerInning": 1.0 },
+    { "id": "pip",   "name": "Pip Soriano",   "runsAllowed": 3, "inningsPitched": 6, "runsPerInning": 0.5 }
+  ],
+  "pitcherAnswer": "pip"
+}

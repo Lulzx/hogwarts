@@ -1,0 +1,585 @@
+{
+  "version": 2,
+  "note": "The full lesson arc from the 2026-06-09 design meeting, with the 2026-06-09 playthrough-QA pass: praise openers after graded answers, radar question split across D1/D2/D3 clips, mapMode swaps moved ahead of their say lines, reach-gate zone tightened to the gate trigger, and the storm moved to the 20-mile ring to match the D4 math.",
+  "beats": [
+    {
+      "id": "welcome",
+      "world": "forest",
+      "assistantContext": "Player just spawned in the forest. Warm, brief welcome. Goal: look around, then raise the left-hand map (M key on desktop, raise left hand in VR).",
+      "onEnter": [
+        {
+          "type": "say",
+          "text": "Welcome to WorldHopper! I’m your guide — I’ll be right here on your shoulder the whole time."
+        }
+      ],
+      "steps": [
+        {
+          "id": "look-around",
+          "say": "First, let’s get our bearings. Take a slow look around.",
+          "hint": "Click and drag (or move your mouse) to turn your view.",
+          "success": {
+            "predicate": "lookAround",
+            "yawDelta": 1.6
+          }
+        }
+      ],
+      "lockTravel": true
+    },
+    {
+      "id": "meet-map",
+      "world": "forest",
+      "lockTravel": true,
+      "assistantContext": "The map just rose into the player's left hand automatically. Let them take it in for a moment.",
+      "onEnter": [
+        {
+          "type": "say",
+          "text": "Now — look at your left hand. You’re carrying a map! It’ll pop up whenever we need it."
+        },
+        {
+          "type": "raiseMap"
+        }
+      ],
+      "steps": []
+    },
+    {
+      "id": "map-title",
+      "world": "forest",
+      "assistantContext": "Teaching the map TITLE via video A2. Check question: what place does the map show? Accept pioneer/woods.",
+      "onEnter": [
+        {
+          "type": "say",
+          "text": "Let’s learn to really read this thing. Lesson one!"
+        },
+        {
+          "type": "video",
+          "clip": "A2"
+        },
+        {
+          "type": "highlightMap",
+          "target": "title"
+        }
+      ],
+      "steps": [
+        {
+          "id": "q-title",
+          "say": "Find the title on YOUR map. What place does it show?",
+          "hint": "Look at the banner across the top of the map.",
+          "success": {
+            "predicate": "answer",
+            "accept": [
+              "pioneer",
+              "woods"
+            ]
+          }
+        }
+      ],
+      "lockTravel": true
+    },
+    {
+      "id": "map-compass",
+      "world": "forest",
+      "assistantContext": "Teaching the COMPASS ROSE via video A3. Check: which letter is at the top? Accept the word/letter N or north (exact word).",
+      "onEnter": [
+        {
+          "type": "video",
+          "clip": "A3"
+        },
+        {
+          "type": "highlightMap",
+          "target": "compass"
+        }
+      ],
+      "steps": [
+        {
+          "id": "q-compass",
+          "say": "Find the compass rose. Which letter sits at the top?",
+          "hint": "It’s the star-shaped marker — the top point is the direction maps usually face.",
+          "success": {
+            "predicate": "answer",
+            "acceptWords": [
+              "n",
+              "north"
+            ]
+          }
+        }
+      ],
+      "lockTravel": true
+    },
+    {
+      "id": "map-legend",
+      "world": "forest",
+      "assistantContext": "Teaching the LEGEND via video A4. Check: what symbol stands for the stadium? Accept diamond/baseball/stadium.",
+      "onEnter": [
+        {
+          "type": "video",
+          "clip": "A4"
+        },
+        {
+          "type": "highlightMap",
+          "target": "legend"
+        }
+      ],
+      "steps": [
+        {
+          "id": "q-legend",
+          "say": "Check the legend — the map’s secret decoder. What little picture stands for the baseball stadium?",
+          "hint": "Each symbol in the legend box matches something out in the world.",
+          "success": {
+            "predicate": "answer",
+            "accept": [
+              "diamond",
+              "baseball",
+              "stadium",
+              "field",
+              "ballpark",
+              "ball park"
+            ]
+          }
+        }
+      ],
+      "lockTravel": true
+    },
+    {
+      "id": "map-scale",
+      "world": "forest",
+      "assistantContext": "Teaching SCALE via video A5. Check: is the stadium close or far? Accept far.",
+      "onEnter": [
+        {
+          "type": "video",
+          "clip": "A5"
+        },
+        {
+          "type": "highlightMap",
+          "target": "scale"
+        }
+      ],
+      "steps": [
+        {
+          "id": "q-scale",
+          "say": "Using the scale bar — is Pioneer Field a few steps away, or a real walk? Close or far?",
+          "hint": "Compare the scale bar to the distance between your pin and the stadium icon.",
+          "success": {
+            "predicate": "answer",
+            "accept": [
+              "far",
+              "walk"
+            ]
+          }
+        }
+      ],
+      "lockTravel": true
+    },
+    {
+      "id": "map-grid",
+      "world": "forest",
+      "assistantContext": "Teaching the GRID via video A6. Check: which grid square holds the stadium icon? The accept list is generated from map-forest.json at integration — letter+number of the stadium landmark.",
+      "onEnter": [
+        {
+          "type": "video",
+          "clip": "A6"
+        },
+        {
+          "type": "highlightMap",
+          "target": "grid"
+        }
+      ],
+      "steps": [
+        {
+          "id": "q-grid",
+          "say": "Last one: slide a finger down from the letters and across from the numbers. Which square is the stadium in?",
+          "hint": "Find the stadium icon first, then read its column letter and row number.",
+          "success": {
+            "predicate": "answer",
+            "acceptWords": [
+              "f3"
+            ]
+          }
+        }
+      ],
+      "lockTravel": true
+    },
+    {
+      "id": "travel-east",
+      "world": "forest",
+      "assistantContext": "All five map elements learned. Video A7 recaps putting it together. Now the player physically navigates east, following the river downstream, to the gate. Encourage en route; lead_to is available.",
+      "onEnter": [
+        {
+          "type": "video",
+          "clip": "A7"
+        },
+        {
+          "type": "say",
+          "text": "You know the title, the compass, the legend, the scale, and the grid. Time to use them for real: find Pioneer Field. Hint — the river flows east, the same way you’re headed."
+        },
+        {
+          "type": "raiseMap"
+        }
+      ],
+      "steps": [
+        {
+          "id": "reach-gate",
+          "say": "Head east, keeping the river on your right, until you reach the gate.",
+          "hint": "Check your map: you’re the glowing pin, the stadium is at the east edge. East is where the compass points right.",
+          "success": {
+            "predicate": "event",
+            "name": "gate-entered"
+          }
+        }
+      ]
+    },
+    {
+      "id": "arrive-stadium",
+      "world": "stadium",
+      "assistantContext": "The gate transition just carried the player into Pioneer Field for the first time. Big moment — let it land. Then a mini map-test: the stadium has its OWN map; use it to find the manager's office.",
+      "onEnter": [
+        {
+          "type": "say",
+          "text": "WELCOME TO PIONEER FIELD! Look at this place. And look at your map — it changed! Every world gets its own."
+        },
+        {
+          "type": "raiseMap"
+        }
+      ],
+      "steps": [
+        {
+          "id": "arrive",
+          "success": {
+            "predicate": "reachedZone",
+            "x": 0,
+            "z": -13,
+            "radius": 30,
+            "world": "stadium"
+          }
+        },
+        {
+          "id": "find-office",
+          "say": "The manager needs us — today’s lineup isn’t set! Use your new map to find the manager’s office.",
+          "hint": "Raise your map and find the office in the legend. It’s tucked behind home plate.",
+          "success": {
+            "predicate": "reachedZone",
+            "x": 7.5,
+            "z": -9,
+            "radius": 2.6,
+            "world": "stadium"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fractions-intro",
+      "world": "stadium",
+      "assistantContext": "In the manager's office. Whiteboard shows the roster (data/roster.json). Teaching: a batting average is a fraction (B1), equivalent fractions (B2), fractions to percent (B3). Then the graded task.",
+      "onEnter": [
+        {
+          "type": "say",
+          "text": "Here’s the deal, coach: the lineup’s not finished. We pick players by batting average — and batting averages are secretly just fractions."
+        },
+        {
+          "type": "video",
+          "clip": "B1"
+        }
+      ],
+      "steps": [
+        {
+          "id": "q-fraction",
+          "say": "Rosa got 2 hits in 5 tries. As a fraction, that’s…?",
+          "hint": "Hits go on top, tries go on the bottom.",
+          "success": {
+            "predicate": "answer",
+            "accept": [
+              "2/5",
+              "two fifths",
+              "2 out of 5",
+              "2 over 5"
+            ]
+          }
+        }
+      ],
+      "lockTravel": true
+    },
+    {
+      "id": "fractions-percent",
+      "world": "stadium",
+      "assistantContext": "Fraction-to-percent (videos B2 then B3). Check: 2/5 of 100 is 40 percent.",
+      "onEnter": [
+        {
+          "type": "video",
+          "clip": "B2"
+        },
+        {
+          "type": "video",
+          "clip": "B3"
+        }
+      ],
+      "steps": [
+        {
+          "id": "q-percent",
+          "say": "So out of every hundred tries — 2 out of 5 means what percent?",
+          "hint": "Picture the hundred-square grid from the video: 2 out of every 5 squares fill in. That’s 40 out of 100.",
+          "success": {
+            "predicate": "answer",
+            "acceptWords": [
+              "40",
+              "40%",
+              "forty"
+            ]
+          }
+        }
+      ],
+      "lockTravel": true
+    },
+    {
+      "id": "pick-dh",
+      "world": "stadium",
+      "assistantContext": "The graded designated-hitter pick (video B4, then data/roster.json dhCandidates): Ada 3/10=30%, Rio 2/5=40%, Finn 1/4=25%. Correct: Rio. Coach them through converting each if they struggle.",
+      "onEnter": [
+        {
+          "type": "video",
+          "clip": "B4"
+        },
+        {
+          "type": "say",
+          "text": "Your first real call, coach. Three designated-hitter candidates are on the whiteboard. Work out each average as a percent — then tell me who starts."
+        }
+      ],
+      "steps": [
+        {
+          "id": "q-dh",
+          "say": "Ada: 3 hits in 10. Rio: 2 hits in 5. Finn: 1 hit in 4. Who’s our designated hitter?",
+          "hint": "Turn each one into a percent: out of 100 tries, who gets the most hits?",
+          "success": {
+            "predicate": "answer",
+            "acceptWords": [
+              "rio"
+            ]
+          }
+        }
+      ],
+      "lockTravel": true
+    },
+    {
+      "id": "pick-pitcher",
+      "world": "stadium",
+      "assistantContext": "Starting pitcher via runs-per-inning (video C1; data/roster.json pitchers): Sage 6 runs/3 innings=2, Duke 4/4=1, Pip 3/6=0.5. LOWEST wins. Correct: Pip.",
+      "onEnter": [
+        {
+          "type": "video",
+          "clip": "C1"
+        },
+        {
+          "type": "say",
+          "text": "Lineup’s looking good. Now the starting pitcher — and remember, for pitchers the LOW number wins."
+        }
+      ],
+      "steps": [
+        {
+          "id": "q-pitcher",
+          "say": "Sage allowed 6 runs in 3 innings. Duke, 4 in 4. Pip, 3 in 6. Runs per inning — who starts tonight?",
+          "hint": "Divide runs by innings for each pitcher. The smallest answer is our starter.",
+          "success": {
+            "predicate": "answer",
+            "acceptWords": [
+              "pip"
+            ]
+          }
+        }
+      ],
+      "lockTravel": true
+    },
+    {
+      "id": "play-ball",
+      "world": "stadium",
+      "assistantContext": "Lineup set. Send the player out to the mound for the first pitch. Pure reward beat.",
+      "onEnter": [
+        {
+          "type": "say",
+          "text": "Lineup: SET. Starter: Pip Soriano. Now get out there — go stand on the mound and soak it in, coach."
+        }
+      ],
+      "steps": [
+        {
+          "id": "first-pitch",
+          "hint": "The mound is the little hill in the middle of the diamond.",
+          "success": {
+            "predicate": "reachedZone",
+            "x": 0,
+            "z": 18.4,
+            "radius": 3.5,
+            "world": "stadium"
+          }
+        }
+      ],
+      "lockTravel": true
+    },
+    {
+      "id": "weather-radar",
+      "world": "stadium",
+      "assistantContext": "FOURTH INNING INTERRUPT. Sky's turning. The radar appears on the player's left-hand map surface (same prop, swapped texture — call back to the tutorial: 'remember the legend? same idea'). Video D1 teaches radar-as-map. Data: data/radar.json.",
+      "onEnter": [
+        {
+          "type": "mapMode",
+          "mode": "radar"
+        },
+        {
+          "type": "say",
+          "text": "Hold on, coach — dark clouds over the outfield wall. We’ve got weather coming. Raise your map hand — I’m switching it to RADAR."
+        },
+        {
+          "type": "video",
+          "clip": "D1"
+        }
+      ],
+      "steps": [
+        {
+          "id": "q-radar-find",
+          "say": "A radar is just a map from above — remember? Find Pioneer Field on it. Where are we on the screen?",
+          "hint": "We’re the little white diamond, right in the middle.",
+          "success": {
+            "predicate": "answer",
+            "accept": [
+              "middle",
+              "center",
+              "diamond"
+            ]
+          }
+        }
+      ],
+      "lockTravel": true
+    },
+    {
+      "id": "radar-colors",
+      "world": "stadium",
+      "assistantContext": "Radar colors are a legend, same idea as the map legend (video D2). Check: the middle of the storm cell is red — the heaviest rain. Data: data/radar.json legend.",
+      "onEnter": [
+        {
+          "type": "video",
+          "clip": "D2"
+        }
+      ],
+      "steps": [
+        {
+          "id": "q-radar-color",
+          "say": "Those colors are a legend, same as your map. What color is the MIDDLE of that storm?",
+          "hint": "Green is sprinkles, yellow is real rain… and the middle is the worst part.",
+          "success": {
+            "predicate": "answer",
+            "acceptWords": [
+              "red"
+            ]
+          }
+        }
+      ],
+      "lockTravel": true
+    },
+    {
+      "id": "radar-direction",
+      "world": "stadium",
+      "assistantContext": "The storm arrow + compass rose give direction (video D3). The storm sits west of the field, arrow pointing east at it. Correct: coming from the west.",
+      "onEnter": [
+        {
+          "type": "video",
+          "clip": "D3"
+        }
+      ],
+      "steps": [
+        {
+          "id": "q-radar-direction",
+          "say": "Check the storm’s arrow against the compass rose. Which direction is it coming FROM?",
+          "hint": "The storm sits on the left side of the radar — and the compass rose says which way left is.",
+          "success": {
+            "predicate": "answer",
+            "acceptWords": [
+              "west",
+              "w"
+            ]
+          }
+        }
+      ],
+      "lockTravel": true
+    },
+    {
+      "id": "weather-math",
+      "world": "stadium",
+      "assistantContext": "The division-without-announcing-it beat (video D4): storm 20 miles away at 10 mph -> 2 hours. Then the tarp call: ~5 innings left at ~20 min = 100 min < 120 min, so KEEP PLAYING is correct. This is THEIR call as manager.",
+      "onEnter": [
+        {
+          "type": "video",
+          "clip": "D4"
+        }
+      ],
+      "steps": [
+        {
+          "id": "q-hours",
+          "say": "The storm is 20 miles away, moving 10 miles every hour. How many hours until it gets here?",
+          "hint": "How many tens fit into twenty?",
+          "success": {
+            "predicate": "answer",
+            "acceptWords": [
+              "2",
+              "two"
+            ]
+          }
+        },
+        {
+          "id": "q-tarp",
+          "say": "Manager says it’s YOUR call. We have about 5 innings left, an inning takes about 20 minutes, and pulling the tarp takes 20. Pull the tarp now, or keep playing?",
+          "hint": "Five innings at 20 minutes each — is that more or less than 2 hours?",
+          "success": {
+            "predicate": "answer",
+            "accept": [
+              "play",
+              "keep"
+            ]
+          }
+        }
+      ],
+      "lockTravel": true
+    },
+    {
+      "id": "storm-science",
+      "world": "stadium",
+      "assistantContext": "The right call was made; the game finishes just as lightning starts. Closing science video D5: why storms happen. One gentle check, then celebration.",
+      "onEnter": [
+        {
+          "type": "mapMode",
+          "mode": "map"
+        },
+        {
+          "type": "say",
+          "text": "We finish the game AND save the field — and right on cue… here comes the lightning. Ever wonder where storms even come from?"
+        },
+        {
+          "type": "video",
+          "clip": "D5"
+        }
+      ],
+      "steps": [
+        {
+          "id": "q-storm",
+          "say": "So — what rises up to build a storm cloud: warm air, or cold air?",
+          "hint": "Think of a hot-air balloon.",
+          "success": {
+            "predicate": "answer",
+            "acceptWords": [
+              "warm",
+              "hot"
+            ]
+          }
+        }
+      ],
+      "lockTravel": true
+    },
+    {
+      "id": "finale",
+      "world": "stadium",
+      "assistantContext": "Wrap-up. Recap what they learned: maps (title, compass, legend, scale, grid), fractions to percents, runs per inning, radar reading, storm science.",
+      "onEnter": [
+        {
+          "type": "say",
+          "text": "Today you read a whole world off a map, set a lineup with fractions, picked a starter with division, and out-managed a STORM. See you next hop, coach."
+        }
+      ],
+      "steps": []
+    }
+  ]
+}

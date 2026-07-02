@@ -1,0 +1,135 @@
+{
+  "id": "stadium",
+  "title": "PIONEER FIELD",
+  "bounds": {
+    "xl": 110,
+    "xr": -110,
+    "zt": 135,
+    "zb": -35
+  },
+  "grid": {
+    "cols": 7,
+    "rows": 5
+  },
+  "scaleBar": {
+    "meters": 40,
+    "segments": 4,
+    "label": "40 m"
+  },
+  "bowl": {
+    "cx": 0,
+    "cz": 52,
+    "rx": 102,
+    "rz": 92
+  },
+  "wall": [
+    [
+      -70.5,
+      70.5
+    ],
+    [
+      -54.7,
+      94.8
+    ],
+    [
+      -30.3,
+      113.1
+    ],
+    [
+      -4.3,
+      123.1
+    ],
+    [
+      21.0,
+      118.9
+    ],
+    [
+      48.8,
+      104.7
+    ],
+    [
+      65.7,
+      87.1
+    ],
+    [
+      71.6,
+      71.6
+    ]
+  ],
+  "diamond": {
+    "home": [
+      0,
+      0
+    ],
+    "first": [
+      -19.5,
+      19.5
+    ],
+    "second": [
+      0,
+      39
+    ],
+    "third": [
+      19.5,
+      19.5
+    ],
+    "infieldArcCenter": [
+      0,
+      18.4
+    ],
+    "infieldArcRadius": 27
+  },
+  "landmarks": [
+    {
+      "id": "mound",
+      "type": "mound",
+      "x": 0,
+      "z": 18.4,
+      "label": "Mound"
+    },
+    {
+      "id": "dugout-home",
+      "type": "dugout",
+      "x": -17,
+      "z": 8,
+      "rotDeg": -45,
+      "label": "HOME DUGOUT"
+    },
+    {
+      "id": "dugout-away",
+      "type": "dugout",
+      "x": 17,
+      "z": 8,
+      "rotDeg": 45,
+      "label": "AWAY DUGOUT"
+    },
+    {
+      "id": "office",
+      "type": "office",
+      "x": 7.5,
+      "z": -9,
+      "label": "MANAGER'S OFFICE"
+    },
+    {
+      "id": "outfield",
+      "type": "textLabel",
+      "x": 0,
+      "z": 86,
+      "label": "OUTFIELD"
+    }
+  ],
+  "legend": [
+    {
+      "icon": "diamond",
+      "label": "Ball Field"
+    },
+    {
+      "icon": "dugout",
+      "label": "Dugout"
+    },
+    {
+      "icon": "office",
+      "label": "Manager's Office"
+    }
+  ]
+}

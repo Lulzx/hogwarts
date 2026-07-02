@@ -1,0 +1,30 @@
+{
+  "note": "The 4th-inning weather interrupt, exactly the numbers designed in the meeting: storm 20 miles out moving 10 mph -> 2 hours; ~5 innings left at ~20 minutes each = 100 minutes < 120, so the right call is KEEP PLAYING (then pull the tarp after the final out). The radar renders on the same left-hand map surface via map.setMode('radar', ...).",
+  "storm": {
+    "distanceMiles": 20,
+    "speedMph": 10,
+    "comingFrom": "west",
+    "headingDeg": 90,
+    "x": -0.5,
+    "z": 0.0
+  },
+  "legend": [
+    {
+      "color": "green",
+      "meaning": "light rain"
+    },
+    {
+      "color": "yellow",
+      "meaning": "moderate rain"
+    },
+    {
+      "color": "red",
+      "meaning": "downpour"
+    }
+  ],
+  "hoursUntilArrival": 2,
+  "tarpMinutes": 20,
+  "inningMinutes": 20,
+  "inningsRemaining": 5,
+  "correctCall": "play"
+}

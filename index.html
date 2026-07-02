@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#09110b">
+<title>WorldHopper</title>
+<script>
+// The dedicated hogwarts site drops the WorldHopper branding. This runs in
+// <head>, BEFORE the first paint, so the loading screen can never flash the
+// WorldHopper wordmark while the rest of the HTML streams in (same hostname
+// test as main.js's HOGWARTS_SITE — must stay in sync).
+// Local dev mirrors of the dedicated hogwarts site behave identically:
+// localhost / 127.0.0.1 / [::1] boot straight into the castle too. Keep this
+// test in sync with main.js's HOGWARTS_SITE and intro.js's skip check.
+if (location.hostname.startsWith('hogwarts') ||
+    location.hostname === 'localhost' ||
+    location.hostname === '127.0.0.1' ||
+    location.hostname === '[::1]') {
+  document.documentElement.classList.add('hogwarts');
+  document.title = 'Hogwarts';
+}
+</script>
+<style>
+  :root { color-scheme: dark; }
+  html, body { margin: 0; padding: 0; overflow: hidden; background: #0a0e0a; height: 100%; }
+  canvas { display: block; }
+  #experience {
+    position: fixed; inset: 0; z-index: 12; pointer-events: none;
+    font-family: ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif;
+  }
+  #intro {
+    position: absolute; top: max(24px, env(safe-area-inset-top));
+    left: max(24px, env(safe-area-inset-left));
+    width: min(390px, calc(100vw - 48px)); box-sizing: border-box;
+    padding: 22px 24px 20px; border: 1px solid rgba(213, 235, 207, 0.18);
+    border-radius: 22px; color: #eef7ea;
+    background: linear-gradient(145deg, rgba(12, 24, 15, 0.86), rgba(7, 15, 10, 0.62));
+    box-shadow: 0 22px 70px rgba(0,0,0,0.32), inset 0 1px rgba(255,255,255,0.06);
+    backdrop-filter: blur(20px) saturate(1.15);
+    transition: opacity 0.6s, transform 0.6s;
+  }
+  #intro.hidden { opacity: 0; transform: translateY(-12px); }
+  #eyebrow {
+    margin-bottom: 9px; color: #b8d5ae; font-size: 11px;
+    font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+  }
+  h1 { margin: 0 0 8px; font: 500 34px/1.05 Georgia, serif; letter-spacing: -0.025em; }
+  #intro p { margin: 0; color: rgba(232, 244, 227, 0.7); font-size: 14px; line-height: 1.55; }
+  #xr-help {
+    position: absolute; left: 50%; bottom: max(28px, env(safe-area-inset-bottom));
+    transform: translateX(-50%); padding: 9px 14px; border-radius: 999px;
+    color: rgba(238, 247, 234, 0.76); background: rgba(8, 17, 10, 0.58);
+    border: 1px solid rgba(213, 235, 207, 0.12); backdrop-filter: blur(12px);
+    font-size: 12px; white-space: nowrap; opacity: 0; transition: opacity 0.5s;
+  }
+  #xr-help.visible { opacity: 1; }
+  #worlds {
+    position: absolute; top: max(24px, env(safe-area-inset-top));
+    right: max(24px, env(safe-area-inset-right)); pointer-events: auto;
+    display: flex; gap: 6px; padding: 5px; border-radius: 999px;
+    border: 1px solid rgba(213, 235, 207, 0.16);
+    background: rgba(7, 15, 10, 0.58); backdrop-filter: blur(16px);
+  }
+  #worlds button {
+    padding: 8px 13px; border-radius: 999px; color: rgba(238, 247, 234, 0.68);
+    font-size: 12px; font-weight: 650; text-decoration: none;
+    background: none; border: none; cursor: pointer; font-family: inherit;
+  }
+  #worlds button[aria-current="page"] { color: #f2f8ef; background: rgba(210, 235, 202, 0.14); }
+  #hud {
+    position: fixed; left: 12px; bottom: 12px; z-index: 10;
+    font: 11px/1.5 -apple-system, system-ui, sans-serif;
+    color: rgba(255,255,255,0.55); pointer-events: none;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+    transition: opacity 0.8s;
+  }
+  #hud.idle-hidden { opacity: 0; }
+  #loading {
+    position: fixed; inset: 0; z-index: 20; display: flex;
+    flex-direction: column; gap: 14px;
+    align-items: center; justify-content: center;
+    background: radial-gradient(ellipse at 50% 60%, #0e1810 0%, #070b08 70%);
+    color: #9fb89f;
+    font: 14px ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif;
+    transition: opacity 0.8s; pointer-events: none;
+  }
+  #loading::before {
+    content: 'WorldHopper';
+    font: 500 42px/1 Georgia, serif; letter-spacing: -0.02em; color: #e9f4e4;
+    text-shadow: 0 0 34px rgba(160, 220, 150, 0.25);
+  }
+  #loading::after {
+    content: ''; width: 148px; height: 2px; border-radius: 2px;
+    background: linear-gradient(90deg, transparent, #9fd28f, transparent);
+    background-size: 200% 100%;
+    animation: loading-sheen 1.6s linear infinite;
+  }
+  @keyframes loading-sheen {
+    from { background-position: 150% 0; }
+    to { background-position: -50% 0; }
+  }
+  html.hogwarts #loading::before { content: 'Loading Hogwarts'; }
+  /* kill the raw "opening the world…" text node too (::before/::after set
+     their own font shorthands, so they are unaffected) */
+  html.hogwarts #loading { font-size: 0; }
+  #VRButton {
+    bottom: max(28px, env(safe-area-inset-bottom)) !important;
+    width: auto !important; min-width: 170px !important;
+    height: 48px !important; padding: 0 24px !important;
+    border: 1px solid rgba(224, 244, 218, 0.5) !important;
+    border-radius: 999px !important; background: rgba(12, 28, 17, 0.82) !important;
+    color: #f1f8ee !important; font: 700 13px/48px -apple-system, system-ui, sans-serif !important;
+    letter-spacing: 0.09em !important; white-space: nowrap !important;
+    backdrop-filter: blur(16px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.28);
+  }
+  body.xr-active #hud, body.xr-active #intro, body.xr-active #VRButton, body.xr-active #worlds,
+  body.xr-active #assistant-objective, body.xr-active #assistant-answer, body.xr-active #assistant-subtitle { opacity: 0 !important; }
+  @media (max-width: 640px) {
+    #intro { padding: 18px 20px; }
+    h1 { font-size: 29px; }
+  }
+</style>
+</head>
+<body>
+<div id="loading">opening the world…</div>
+<div id="experience">
+  <nav id="worlds" aria-label="Worlds">
+    <button data-world="forest" aria-current="page">Forest</button>
+    <button data-world="stadium">Pioneer Field</button>
+    <button data-world="hogwarts">Hogwarts</button>
+  </nav>
+  <section id="intro">
+    <div id="eyebrow">A world to learn in</div>
+    <h1>WorldHopper</h1>
+    <p>Begin in the forest. Learn to read your map, then find your way to Pioneer Field. On Vision&nbsp;Pro, enter immersive mode: pinch once to start walking where you look, pinch again to stop.</p>
+  </section>
+  <div id="xr-help">pinch to walk where you look · pinch again to stop · hold to hurry</div>
+</div>
+<div id="hud">click to look around · WASD to walk · shift to run · esc frees the mouse</div>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module" src="./js/main.js"></script>
+<script>
+// Text-density pass (playtest: "too much text on the screen"):
+// — the intro card slides out 12s after the game starts, or on the first
+//   movement key, whichever comes first;
+// — the controls line fades once the player has clearly started moving and
+//   returns after >20s of idling (they may need the reminder).
+(function () {
+  // Fullscreen on the first real gesture (web): the same click that starts
+  // looking/voice takes the game fullscreen, like a real title. One-shot —
+  // if the player ESCapes out we never force it again. Skipped for harness
+  // and dev pages.
+  const q = new URLSearchParams(location.search);
+  if (q.get('noreload') !== '1' && q.get('dev') !== '1') {
+    let fsTried = false;
+    window.addEventListener('pointerdown', (e) => {
+      if (fsTried || document.fullscreenElement) return;
+      // VR-entry gestures (title screen's ENTER IN VR line, the VRButton):
+      // the XR session request owns that user activation — never spend it on
+      // a fullscreen request the headset can't show anyway.
+      const id = e.target?.id;
+      if (id === 'intro-enter-vr' || id === 'VRButton') return;
+      fsTried = true;
+      document.documentElement.requestFullscreen?.().catch(() => {});
+    });
+  }
+  const intro = document.getElementById('intro');
+  const hud = document.getElementById('hud');
+  const MOVE = /^(KeyW|KeyA|KeyS|KeyD|ArrowUp|ArrowDown|ArrowLeft|ArrowRight)$/;
+  const dismissIntro = () => intro.classList.add('hidden');
+  // "game started" = the director's first event; belt: dismiss eventually anyway
+  let armed = false;
+  const arm = () => { if (!armed) { armed = true; setTimeout(dismissIntro, 12000); } };
+  window.addEventListener('hopper-director', arm, { once: true });
+  setTimeout(arm, 25000);
+  let idleTimer = null;
+  window.addEventListener('keydown', (e) => {
+    if (!MOVE.test(e.code)) return;
+    dismissIntro();
+    hud.classList.add('idle-hidden');
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(() => hud.classList.remove('idle-hidden'), 20000);
+  });
+})();
+</script>
+<script>
+// Dev auto-reload: poll module mtimes; reload the page when any source file changes.
+(function () {
+  if (!['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) return;
+  if (new URLSearchParams(location.search).get('noreload') === '1') return; // harness runs
+  const files = [
+    'index.html',
+    'js/main.js', 'js/movement.js', 'js/xr.js', 'js/fog.js',
+    'worlds/forest/world.js', 'worlds/forest/terrain.js', 'worlds/forest/trees.js',
+    'worlds/forest/undergrowth.js', 'worlds/forest/atmosphere.js', 'worlds/forest/wildlife.js',
+    'worlds/forest/river.js', 'worlds/forest/post.js', 'worlds/forest/util.js',
+    'worlds/stadium/world.js', 'worlds/stadium/field.js', 'worlds/stadium/bowl.js',
+    'worlds/stadium/outfield.js', 'worlds/stadium/furniture.js', 'worlds/stadium/concourse.js',
+    'worlds/stadium/interior.js', 'worlds/stadium/atmosphere.js', 'worlds/stadium/post.js',
+    'worlds/stadium/util.js',
+  ];
+  const last = {};
+  async function poll() {
+    for (const f of files) {
+      try {
+        const r = await fetch(f, { method: 'HEAD', cache: 'no-store' });
+        const m = r.headers.get('last-modified');
+        if (last[f] && m && last[f] !== m) { location.reload(); return; }
+        if (m) last[f] = m;
+      } catch (e) { /* server briefly down; ignore */ }
+    }
+    setTimeout(poll, 2500);
+  }
+  setTimeout(poll, 2500);
+})();
+</script>
+</body>
+</html>
